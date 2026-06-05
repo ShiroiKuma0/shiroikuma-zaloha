@@ -5288,6 +5288,13 @@ lastReply='Y'
 
 function ask_user {
   printf '\n%s\n' "${1}"
+  # kx fork: reprint the caller's SYNCH DIRECTION banner right at the y/n gate,
+  # since after a long listing the banner printed before the run has scrolled
+  # away. No-op unless the caller (synch) exported KXDIRWARN. %b interprets the
+  # embedded \n and \033 colour escapes.
+  if [ -n "${KXDIRWARN}" ]; then
+    printf '%b\n' "${KXDIRWARN}"
+  fi
   if [ 'Y' == "${lastReply}" ]; then
     read -p '[Y/y=Yes, S/s=do nothing and show further, other=do nothing and abort]: ' tmpVal
     tmpVal="${tmpVal/y/Y}"
